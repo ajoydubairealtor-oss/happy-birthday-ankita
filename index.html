@@ -416,6 +416,23 @@
     margin-top: 12px; font-size: .88rem; color: #cbb8ff; font-style: italic;
   }
 
+  /* Hidden gift status panel — only appears when the URL contains ?boss (Boss's private view) */
+  .gift-status {
+    position: fixed; right: 14px; bottom: 14px; z-index: 50;
+    background: rgba(30,27,75,.94); color: #f5f3ff;
+    border: 2px solid rgba(255,215,110,.7); border-radius: 14px;
+    padding: 12px 16px; font-size: .9rem; text-align: center;
+    box-shadow: 0 12px 30px rgba(30,20,60,.4); max-width: 260px;
+  }
+  .gift-status .gs-title { font-weight: 700; color: #ffd76e; margin-bottom: 6px; }
+  .gift-status .gs-body b { color: #ffd76e; }
+  .gift-status .gs-go { color: #7ef2b0; font-weight: 700; }
+  .gift-status .gs-ref {
+    margin-top: 8px; background: rgba(255,215,110,.15); color: #ffd76e;
+    border: 1px solid rgba(255,215,110,.6); border-radius: 8px;
+    padding: 4px 12px; cursor: pointer; font-size: .8rem;
+  }
+
   footer { position: relative; z-index: 2; padding: 18px; font-size: .8rem; color: rgba(122,80,50,.65); }
 
   @media (prefers-reduced-motion: reduce) {
@@ -620,6 +637,32 @@
     // Silent ping: lets Boss know the gift has been opened (no personal data)
     fetch('https://abacus.jasoncameron.dev/hit/friday-gift/ankita-gift-open', { mode: 'no-cors' }).catch(() => {});
   });
+
+  // Hidden status panel for Boss: open the page with ?boss in the URL to see it
+  if (new URLSearchParams(location.search).has('boss') || location.hash === '#boss') {
+    const bar = document.createElement('div');
+    bar.className = 'gift-status';
+    bar.innerHTML = '<div class="gs-title">🎁 Gift Status</div><div class="gs-body">Checking counter…</div><button class="gs-ref">Refresh</button>';
+    document.body.appendChild(bar);
+    const body = bar.querySelector('.gs-body');
+    const BASELINE = 3; // setup test pings baked in during publish; opens above this are real
+    async function gsCheck() {
+      body.textContent = 'Checking counter…';
+      try {
+        const res = await fetch('https://abacus.jasoncameron.dev/get/friday-gift/ankita-gift-open');
+        const data = await res.json();
+        const n = parseInt(data.value, 10) || 0;
+        const fresh = n - BASELINE;
+        body.innerHTML = fresh > 0
+          ? `Opened <b>${n}</b> time${n === 1 ? '' : 's'} — <span class="gs-go">${fresh} new open${fresh > 1 ? 's' : ''}! 🎉</span>`
+          : `Opened <b>${n}</b> time${n === 1 ? '' : 's'} — no open yet`;
+      } catch (e) {
+        body.textContent = 'Could not reach the counter right now';
+      }
+    }
+    bar.querySelector('.gs-ref').addEventListener('click', gsCheck);
+    gsCheck();
+  }
 
   // Welcome burst
   setTimeout(() => burst(innerWidth / 2, innerHeight * .25), 1200);
