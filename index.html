@@ -26,16 +26,37 @@
     100% { background-position: 0% 50%; }
   }
 
-  /* Photo background: puppy pin, whole image fitted (contain), gentle breathing motion */
-  .bg {
-    position: fixed; inset: -1.5%; z-index: -2;
-    background: url('bg.jpg') center 35% / contain no-repeat;
-    animation: kenburns 38s ease-in-out infinite alternate;
+  /* Photo background: puppy photo framed on BOTH sides, melting into the warm centre */
+  .bg-side {
+    position: fixed; top: 0; bottom: 0; width: 27%; z-index: -2;
+    background: url('bg.jpg') center 30% / cover no-repeat;
+    animation: breathe 30s ease-in-out infinite alternate;
     filter: blur(2px) brightness(1.25) saturate(1.05);
   }
-  @keyframes kenburns {
-    0%   { transform: scale(1) translate(0, 0); }
-    100% { transform: scale(1.05) translate(0.5%, -0.5%); }
+  .bg-side.left { left: 0; }
+  .bg-side.right { right: 0; animation-name: breatheRight; }
+  .bg-side.left::after, .bg-side.right::after {
+    content: ''; position: absolute; top: 0; bottom: 0; width: 55%;
+  }
+  .bg-side.left::after {
+    right: 0;
+    background: linear-gradient(90deg, rgba(255,246,229,0) 0%, rgba(255,246,229,.95) 100%);
+  }
+  .bg-side.right::after {
+    left: 0;
+    background: linear-gradient(270deg, rgba(255,246,229,0) 0%, rgba(255,246,229,.95) 100%);
+  }
+  @keyframes breathe {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+  }
+  @keyframes breatheRight {
+    from { transform: scale(1.06); }
+    to { transform: scale(1); }
+  }
+  @media (max-width: 760px) {
+    .bg-side { width: 20%; }
+    .bg-side::after { width: 70%; }
   }
   .bg-tint {
     position: fixed; inset: 0; z-index: -1;
@@ -314,7 +335,8 @@
 </style>
 </head>
 <body>
-  <div class="bg"></div>
+  <div class="bg-side left"></div>
+  <div class="bg-side right"></div>
   <div class="bg-tint"></div>
   <div class="sparks" id="sparks"></div>
 
@@ -331,7 +353,8 @@
         conversation, and every moment of being unapologetically you.
       </p>
       <p style="margin-top:16px">
-        May this year bring you more joy than you can carry, luck that follows you
+        This year is almost over — so here's a wish that spans two: may this year
+        and the next bring you more joy than you can carry, luck that follows you
         around, and dreams that finally say <em>"let's do it"</em>
       </p>
       <div class="quote">"It's your day — shine as loud as you want." ✨</div>
