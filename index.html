@@ -205,7 +205,7 @@
 
   /* the candle on top */
   .candle-big {
-    position: absolute; top: -64px; left: 50%; transform: translateX(-50%);
+    position: relative; margin: 44px auto 2px;
     width: 22px; z-index: 3;
   }
   .candle-big .flame {
@@ -354,7 +354,7 @@
   .gift-note b { color: #b23a6e; }
 
   .gift {
-    position: relative; width: 190px; min-height: 170px; margin: 26px auto 8px;
+    position: relative; width: 190px; min-height: 170px; margin: 44px auto 8px;
     cursor: pointer; transition: transform .2s ease;
   }
   .gift:hover { transform: scale(1.05); }
@@ -397,7 +397,8 @@
 
   .gift-card {
     position: relative; z-index: 1;
-    width: 300px; max-width: 320px; margin: -60px auto 0;
+    width: 300px; max-width: 320px;
+    left: 50%; margin: -34px 0 0 -150px;
     background: linear-gradient(135deg, #1e1b4b, #4c1d95);
     border: 2px solid rgba(255,215,110,.7);
     border-radius: 18px; padding: 26px 22px 22px;
