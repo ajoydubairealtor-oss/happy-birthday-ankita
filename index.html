@@ -20,6 +20,11 @@
     align-items: center;
     text-align: center;
   }
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
 
   /* Photo background: puppy pin, whole image fitted (contain), gentle breathing motion */
   .bg {
@@ -38,11 +43,6 @@
     box-shadow: inset 0 0 160px rgba(120,70,30,.28);
   }
   @media (prefers-reduced-motion: reduce) { .bg { animation: none; } }
-  @keyframes gradientShift {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
 
   /* Sparkles */
   .sparks { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
@@ -123,10 +123,31 @@
   .card p { font-size: 1.14rem; line-height: 1.8; color: #6b4630; }
   .quote { margin-top: 20px; font-style: italic; color: #b26a2e; font-size: 1.05rem; }
 
-  /* Interactive cake */
-  .cake-zone { margin-top: 46px; opacity: 0; animation: riseIn .9s ease forwards 1.3s; }
+  /* Polaroid photo — second pin (puppies & kittens in the sky) */
+  .polaroid {
+    display: inline-block;
+    background: #fffdf8;
+    padding: 12px 12px 34px;
+    border-radius: 10px;
+    box-shadow: 0 16px 40px rgba(120,70,40,.30);
+    transform: rotate(-3deg);
+    opacity: 0; animation: riseIn .9s ease forwards 1.4s;
+    max-width: 320px; width: 100%;
+    margin-top: 34px;
+  }
+  .polaroid img {
+    width: 100%; border-radius: 6px; display: block;
+    box-shadow: 0 3px 10px rgba(120,70,40,.15);
+  }
+  .polaroid .cap {
+    font-family: 'Segoe Script', 'Comic Sans MS', cursive;
+    color: #7a5230; margin-top: 10px; font-size: 1.04rem;
+  }
+
+  /* Realistic cake */
+  .cake-zone { margin-top: 48px; opacity: 0; animation: riseIn .9s ease forwards 1.3s; }
   .cake-note {
-    font-size: 1rem; color: #6b4630; margin-bottom: 18px;
+    font-size: 1rem; color: #6b4630; margin-bottom: 16px;
     display: inline-block; padding: 8px 18px; border-radius: 999px;
     background: rgba(255,251,243,.82);
     box-shadow: 0 4px 16px rgba(150,90,40,.15);
@@ -134,122 +155,156 @@
   .cake-note b { color: #b23a6e; }
 
   .cake {
-    position: relative; width: 260px; margin: 0 auto 8px;
-    filter: drop-shadow(0 18px 26px rgba(150,90,30,.28));
+    position: relative; width: 270px; margin: 26px auto 4px;
+    cursor: pointer;
+    filter: drop-shadow(0 20px 26px rgba(150,90,30,.30));
   }
-  /* plate */
-  .plate {
-    width: 300px; height: 14px; margin: 0 0 0 -20px;
-    background: linear-gradient(#ffffff, #e8d8c8);
-    border-radius: 50%; position: relative; top: 4px;
+  .cake.wiggle { animation: wiggle .55s ease; }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-2.5deg); }
+    75% { transform: rotate(2.5deg); }
   }
-  /* layers */
-  .layer { position: relative; margin: 0 auto; border-radius: 8px; }
-  .layer-bottom {
-    width: 240px; height: 78px;
-    background: linear-gradient(#e78ba0, #d4657f);
-    border-bottom-left-radius: 16px; border-bottom-right-radius: 16px;
+
+  /* the candle on top */
+  .candle-big {
+    position: absolute; top: -64px; left: 50%; transform: translateX(-50%);
+    width: 22px; z-index: 3;
   }
-  .layer-top {
-    width: 190px; height: 62px; top: -60px;
-    background: linear-gradient(#ffe9b8, #f7d08a);
-  }
-  .icing {
-    position: absolute; left: 0; right: 0; top: 0; height: 16px;
-    background: linear-gradient(#fff8fc, #ffb9cf);
-    border-radius: 8px 8px 0 0;
-  }
-  .drip { position: absolute; top: 12px; width: 14px; height: 20px; background: #ffb9cf; border-radius: 0 0 50% 50%; }
-  /* the cut slice is a highlighted wedge area */
-  /* candles */
-  .candles {
-    position: absolute; top: -46px; left: 0; right: 0;
-    display: flex; justify-content: center; gap: 34px;
-  }
-  .candle { cursor: pointer; position: relative; width: 10px; }
-  .candle-stick {
-    width: 10px; height: 44px; border-radius: 4px;
-    background: repeating-linear-gradient(45deg, #fff 0 6px, #f26d9c 6px 12px);
-    transition: transform .3s ease, opacity .3s ease;
-  }
-  .flame {
-    position: absolute; top: -18px; left: 1px;
-    width: 8px; height: 16px;
-    background: radial-gradient(circle at 50% 80%, #fff 0%, #ffd76e 40%, #ff8c42 75%, rgba(255,140,66,0) 100%);
-    border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
-    animation: flick .28s infinite alternate ease-in-out;
-    transition: opacity .18s ease;
+  .candle-big .flame {
+    position: absolute; top: -26px; left: 5px;
+    width: 12px; height: 24px;
+    background: radial-gradient(circle at 50% 78%, #fff 0%, #ffd76e 38%, #ff8c42 72%, rgba(255,140,66,0) 100%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: flick .3s infinite alternate ease-in-out;
+    filter: drop-shadow(0 0 12px rgba(255,170,60,.85));
+    transition: opacity .25s ease;
   }
   @keyframes flick {
     from { transform: scaleY(1) rotate(-3deg); }
-    to { transform: scaleY(1.25) rotate(4deg); }
+    to { transform: scaleY(1.2) rotate(3deg); }
   }
-  .candle.blown .flame { opacity: 0; }
-  .candle.blown { cursor: default; }
-  .candle.blown .candle-stick { transform: scaleY(.35) translateY(26px); opacity: .5; }
+  .candle-big .wick {
+    position: absolute; top: -4px; left: 9px;
+    width: 3px; height: 8px; background: #5a4634; border-radius: 2px;
+  }
+  .candle-big .stick {
+    width: 22px; height: 56px; border-radius: 6px 6px 3px 3px;
+    background: repeating-linear-gradient(120deg, #ff8fb1 0 9px, #fff 9px 18px);
+    box-shadow: inset 2px 0 4px rgba(255,255,255,.55), inset -3px 0 5px rgba(200,80,130,.4);
+    position: relative;
+  }
+  .candle-big .melt {
+    position: absolute; top: -3px; left: 0;
+    width: 22px; height: 8px;
+    background: rgba(255,255,255,.95); border-radius: 50% 50% 42% 42%;
+  }
+  .candle-big.blown .flame { opacity: 0; }
 
-  /* knife + cut button */
-  .knife-box {
-    position: relative; width: 260px; margin: 0 auto; height: 64px;
+  /* cake layers */
+  .layer {
+    position: relative; margin: 0 auto;
   }
+  .layer-top {
+    width: 196px; height: 56px;
+    background: linear-gradient(#fff5da, #f5dcaa);
+    border-radius: 9px 9px 8px 8px;
+    box-shadow:
+      inset 14px 0 20px rgba(255,255,255,.55),
+      inset -14px 0 20px rgba(190,130,60,.30),
+      inset 0 -8px 12px rgba(170,100,40,.18);
+  }
+  .icing {
+    position: absolute; left: 0; right: 0; top: 0; height: 20px;
+    background: linear-gradient(#fffefb, #ffd9e6);
+    border-radius: 9px 9px 0 0;
+  }
+  .drip { position: absolute; top: 14px; width: 13px; background: linear-gradient(#ffe6f0, #ffc2d8); border-radius: 0 0 50% 50%; }
+  .cream-seam {
+    width: 174px; height: 9px; margin: 2px auto;
+    background: linear-gradient(#ffffff, #f6e0c4);
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(170,100,40,.25);
+  }
+  .layer-bottom {
+    width: 244px; height: 84px;
+    border-radius: 10px 10px 16px 16px;
+    background:
+      radial-gradient(circle 6px at 25px 22px, rgba(226,86,126,.55) 0 88%, transparent 95%),
+      radial-gradient(circle 6px at 92px 52px, rgba(226,86,126,.55) 0 88%, transparent 95%),
+      radial-gradient(circle 6px at 165px 26px, rgba(226,86,126,.55) 0 88%, transparent 95%),
+      radial-gradient(circle 6px at 210px 62px, rgba(226,86,126,.55) 0 88%, transparent 95%),
+      radial-gradient(circle 6px at 55px 68px, rgba(226,86,126,.42) 0 88%, transparent 95%),
+      radial-gradient(circle 6px at 140px 70px, rgba(226,86,126,.42) 0 88%, transparent 95%),
+      linear-gradient(#f4879e, #df6584);
+    box-shadow:
+      inset 18px 0 26px rgba(255,255,255,.40),
+      inset -18px 0 26px rgba(140,50,72,.35),
+      inset 0 -14px 20px rgba(150,40,64,.28);
+  }
+
+  /* plate */
+  .plate {
+    width: 310px; height: 18px; margin: 0 auto; position: relative; left: -15px;
+    background: linear-gradient(#ffffff, #e7d9c8);
+    border-radius: 50%;
+    box-shadow: 0 10px 16px rgba(150,90,40,.28);
+  }
+
+  /* the cut slice */
+  .slice {
+    position: absolute; bottom: 22px; left: 15px; width: 100px; height: 140px;
+    opacity: 0; pointer-events: none;
+    transition: transform 1s ease;
+  }
+  .slice .mini-top {
+    width: 54px; height: 52px; margin: 0 auto;
+    background: linear-gradient(#fff5da, #f5dcaa);
+    border-radius: 8px 3px 2px 8px;
+    box-shadow:
+      inset 8px 0 14px rgba(255,255,255,.5),
+      inset -8px 0 14px rgba(190,130,60,.3);
+    position: relative;
+  }
+  .slice .mini-icing {
+    position: absolute; top: 0; left: 0; right: 0; height: 14px;
+    background: linear-gradient(#fffefb, #ffd9e6);
+    border-radius: 8px 3px 0 0;
+  }
+  .slice .mini-bottom {
+    position: absolute; top: 54px; left: 23px;
+    width: 54px; height: 80px;
+    border-radius: 3px 3px 10px 3px;
+    background:
+      radial-gradient(circle 5px at 14px 20px, rgba(226,86,126,.55) 0 88%, transparent 95%),
+      radial-gradient(circle 5px at 38px 48px, rgba(226,86,126,.5) 0 88%, transparent 95%),
+      radial-gradient(circle 5px at 30px 66px, rgba(226,86,126,.42) 0 88%, transparent 95%),
+      linear-gradient(#f4879e, #df6584);
+    box-shadow: inset 10px 0 16px rgba(255,255,255,.4), inset -10px 0 16px rgba(140,50,72,.35);
+  }
+  .slice.cut { transform: translateX(150px) translateY(-14px) rotate(8deg); opacity: 1; }
+
+  /* knife (sweeps when the cake is touched) */
+  .knife-box { position: relative; width: 300px; height: 46px; margin: 0 auto; }
   .knife {
-    position: absolute; left: -80px; top: 4px; opacity: 0;
-    width: 110px; height: 16px;
-    background: linear-gradient(90deg, #b9c4cf 70%, #8494a3 70%);
+    position: absolute; left: -84px; top: 2px; opacity: 0;
+    width: 112px; height: 16px;
+    background: linear-gradient(90deg, #c7d1db 70%, #8494a3 70%);
     border-radius: 3px 8px 2px 2px;
     box-shadow: 0 4px 10px rgba(80,60,40,.3);
   }
-  .knife.sweep {
-    opacity: 1; animation: sweep .85s ease-in-out forwards;
-  }
+  .knife.sweep { opacity: 1; animation: sweep .9s ease-in-out forwards; }
   @keyframes sweep {
-    0%   { left: -80px; transform: rotate(-16deg); }
-    55%  { left: 95px;  transform: rotate(0deg); }
-    100% { left: 235px; transform: rotate(9deg); }
+    0%   { left: -84px; transform: rotate(-16deg); }
+    55%  { left: 110px; transform: rotate(0deg); }
+    100% { left: 250px; transform: rotate(9deg); }
   }
-  .cut-btn {
-    display: inline-block; opacity: 0; pointer-events: none;
-    margin-top: 6px;
-    padding: 14px 36px; font-size: 1.1rem; font-weight: 700; letter-spacing: .4px;
-    color: #5c2340;
-    background: linear-gradient(90deg, #ffd76e, #ff9e9e);
-    border: none; border-radius: 999px; cursor: pointer;
-    box-shadow: 0 6px 24px rgba(255,170,90,.45);
-    transition: transform .18s ease, box-shadow .18s ease, opacity .4s ease;
-  }
-  .cut-btn.shown { opacity: 1; pointer-events: auto; }
-  .cut-btn:hover { transform: scale(1.06); box-shadow: 0 10px 30px rgba(255,170,90,.6); }
-  .cut-btn:active { transform: scale(.97); }
 
   .served {
-    margin-top: 10px; font-size: 1.25rem; font-weight: 700; color: #b23a6e;
+    margin-top: 8px; font-size: 1.25rem; font-weight: 700; color: #b23a6e;
     opacity: 0; transition: opacity .6s ease; min-height: 32px;
   }
   .served.done { opacity: 1; }
-
-  /* cut animation: slice separates to the right */
-  .cake.cutting .layer-top { transform-origin: right center; }
-  .slice {
-    position: absolute; top: -60px; left: 0; width: 190px; height: 62px;
-    opacity: 0; pointer-events: none;
-    transition: transform 1s ease, opacity 1s ease;
-  }
-  .slice .layer-top-mini {
-    width: 60px; height: 62px; margin: 0 auto;
-    background: linear-gradient(#ffe9b8, #f7d08a);
-    border-radius: 8px 3px 3px 8px;
-    position: relative;
-  }
-  .slice .icing-mini {
-    position: absolute; top: 0; left: 0; width: 60px; height: 16px;
-    background: linear-gradient(#fff8fc, #ffb9cf); border-radius: 8px 3px 0 0;
-  }
-  .slice .bottom-mini {
-    position: absolute; top: 60px; left: 6px; width: 60px; height: 78px;
-    background: linear-gradient(#e78ba0, #d4657f);
-    border-radius: 3px 3px 10px 3px;
-  }
-  .slice.cut { transform: translateX(135px) translateY(-28px) rotate(9deg); opacity: 1; }
 
   footer { position: relative; z-index: 2; padding: 18px; font-size: .8rem; color: rgba(122,80,50,.65); }
 
@@ -282,30 +337,38 @@
       <div class="quote">"It's your day — shine as loud as you want." ✨</div>
     </div>
 
+    <div class="polaroid">
+      <img src="img2.jpg" alt="Puppies and kittens floating in the sky">
+      <div class="cap">a sky full of cuties, just for you 🐶🐱</div>
+    </div>
+
     <div class="cake-zone">
-      <div class="cake-note" id="cakeNote">First things first — <b>tap the candles</b> to blow them out 🕯️</div>
+      <div class="cake-note" id="cakeNote">This cake is yours, Ankita — <b>tap the candle</b> to blow it out first 🕯️</div>
       <div class="cake" id="cake">
-        <div class="candles">
-          <div class="candle" data-c="1"><div class="flame"></div><div class="candle-stick"></div></div>
-          <div class="candle" data-c="2"><div class="flame"></div><div class="candle-stick"></div></div>
-          <div class="candle" data-c="3"><div class="flame"></div><div class="candle-stick"></div></div>
+        <div class="candle-big" id="candle">
+          <div class="flame"></div>
+          <div class="wick"></div>
+          <div class="stick"><div class="melt"></div></div>
         </div>
-        <div class="layer-top layer"><div class="icing">
-          <div class="drip" style="left:18px"></div><div class="drip" style="left:52px; height:26px"></div>
-          <div class="drip" style="left:88px"></div><div class="drip" style="left:124px; height:24px"></div>
-          <div class="drip" style="left:158px"></div>
-        </div></div>
-        <div class="layer-bottom layer"><div class="icing" style="opacity:0"></div></div>
+        <div class="layer-top layer">
+          <div class="icing">
+            <div class="drip" style="left:16px"></div>
+            <div class="drip" style="left:48px; height:24px"></div>
+            <div class="drip" style="left:82px"></div>
+            <div class="drip" style="left:116px; height:22px"></div>
+            <div class="drip" style="left:148px"></div>
+            <div class="drip" style="left:176px; height:18px"></div>
+          </div>
+        </div>
+        <div class="cream-seam"></div>
+        <div class="layer-bottom layer"></div>
         <div class="plate"></div>
-        <div class="slice" id="slice">
-          <div class="layer-top-mini"><div class="icing-mini"></div></div>
-          <div class="bottom-mini"></div>
+        <div class="slice">
+          <div class="mini-top"><div class="mini-icing"></div></div>
+          <div class="mini-bottom"></div>
         </div>
       </div>
-      <div class="knife-box">
-        <div class="knife" id="knife"></div>
-        <button class="cut-btn" id="cutBtn">🍰 Cut the Cake</button>
-      </div>
+      <div class="knife-box"><div class="knife" id="knife"></div></div>
       <div class="served" id="served"></div>
     </div>
   </div>
@@ -373,31 +436,33 @@
   }
   tick();
 
-  // Interactive cake: blow candles by tapping, then cut with the knife
+  // Realistic cake flow: tap the candle to blow it out, then touch the cake to cut it
   const note = document.getElementById('cakeNote');
+  const candle = document.getElementById('candle');
+  const cake = document.getElementById('cake');
   const knife = document.getElementById('knife');
-  const cutBtn = document.getElementById('cutBtn');
-  const slice = document.getElementById('slice');
+  const slice = document.querySelector('.slice');
   const served = document.getElementById('served');
-  const candles = document.querySelectorAll('.candle');
-  let blown = 0;
+  let candleOut = false, cutting = false;
 
-  candles.forEach(c => c.addEventListener('click', (e) => {
-    if (c.classList.contains('blown')) return;
-    c.classList.add('blown');
-    blown++;
-    burst(e.clientX, e.clientY, 26);
-    if (blown === candles.length) {
-      note.innerHTML = 'All wishes sent into the sky 🌸 — now <b>cut the cake</b>!';
-      cutBtn.classList.add('shown');
-      burst(innerWidth / 2, innerHeight * .3, 80);
-    } else {
-      note.innerHTML = `<b>${candles.length - blown} more</b> candle${candles.length - blown > 1 ? 's' : ''} to go… 🕯️`;
+  candle.addEventListener('click', (e) => {
+    if (candleOut) return;
+    candleOut = true;
+    candle.classList.add('blown');
+    burst(e.clientX || innerWidth / 2, (e.clientY || innerHeight / 2), 46);
+    note.innerHTML = 'Wish sealed and sent into the sky 🌸 — now <b>touch the cake</b> to cut it!';
+    setTimeout(() => burst(innerWidth / 2, innerHeight * .35, 70), 250);
+  });
+
+  cake.addEventListener('click', (e) => {
+    if (cutting) return;
+    if (!candleOut) {
+      cake.classList.remove('wiggle'); void cake.offsetWidth;
+      cake.classList.add('wiggle');
+      note.innerHTML = 'First <b>blow out the candle</b> — tap the flame 🕯️';
+      return;
     }
-  }));
-
-  cutBtn.addEventListener('click', () => {
-    cutBtn.classList.remove('shown');
+    cutting = true;
     knife.classList.add('sweep');
     setTimeout(() => {
       knife.classList.remove('sweep');
@@ -407,7 +472,7 @@
       for (let i = 0; i < 4; i++) {
         setTimeout(() => burst((0.2 + 0.2 * i) * innerWidth, innerHeight * .25), 220 * i);
       }
-    }, 820);
+    }, 860);
   });
 
   // Welcome burst
