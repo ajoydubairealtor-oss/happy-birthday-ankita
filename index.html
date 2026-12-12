@@ -343,6 +343,79 @@
   }
   .served.done { opacity: 1; }
 
+  /* Gift box — Spotify gift, tap to open */
+  .gift-zone { margin-top: 48px; opacity: 0; animation: riseIn .9s ease forwards 1.7s; }
+  .gift-note {
+    font-size: 1rem; color: #6b4630;
+    display: inline-block; padding: 8px 18px; border-radius: 999px;
+    background: rgba(255,251,243,.82);
+    box-shadow: 0 4px 16px rgba(150,90,40,.15);
+  }
+  .gift-note b { color: #b23a6e; }
+
+  .gift {
+    position: relative; width: 190px; min-height: 170px; margin: 26px auto 8px;
+    cursor: pointer; transition: transform .2s ease;
+  }
+  .gift:hover { transform: scale(1.05); }
+  .gift .box {
+    position: absolute; bottom: 0; left: 10px; width: 170px; height: 120px;
+    background: linear-gradient(180deg, #e35d8f, #c73a6d);
+    border-radius: 10px;
+    box-shadow: inset 0 -14px 24px rgba(120,20,55,.35), 0 16px 30px rgba(150,90,40,.3);
+  }
+  .gift .box::before {
+    content: ''; position: absolute; left: 71px; top: 0; width: 28px; height: 100%;
+    background: linear-gradient(90deg, #ffd76e, #ffe9a8, #ffd76e);
+    box-shadow: 0 0 10px rgba(255,214,110,.5);
+  }
+  .gift .lid {
+    position: absolute; top: 26px; left: 0; width: 190px; height: 34px;
+    background: linear-gradient(180deg, #f0719f, #d84a7c);
+    border-radius: 8px; z-index: 2;
+    box-shadow: inset 0 -8px 14px rgba(120,20,55,.3), 0 4px 10px rgba(120,30,60,.25);
+    transition: transform .7s cubic-bezier(.2,.9,.25,1.15), opacity .7s ease;
+    transform-origin: center bottom;
+  }
+  .gift .lid::before {
+    content: ''; position: absolute; left: 76px; top: 0; width: 28px; height: 100%;
+    background: linear-gradient(90deg, #ffd76e, #ffe9a8, #ffd76e);
+  }
+  .gift .bow {
+    position: absolute; top: -20px; left: 57px; z-index: 3; width: 66px; height: 26px;
+    transition: opacity .7s ease;
+  }
+  .gift .bow::before, .gift .bow::after {
+    content: ''; position: absolute; top: 0; width: 30px; height: 24px;
+    background: #ffd76e; border-radius: 50% 60% 55% 45%;
+    box-shadow: 0 2px 4px rgba(150,100,20,.4);
+  }
+  .gift .bow::before { left: 0; transform: rotate(-22deg); }
+  .gift .bow::after { right: 0; transform: rotate(22deg); }
+  .gift.open .lid { transform: translateY(-74px) rotate(-9deg); opacity: 0; }
+  .gift.open .bow { opacity: 0; }
+
+  .gift-card {
+    position: relative; z-index: 1;
+    width: 300px; max-width: 320px; margin: -60px auto 0;
+    background: linear-gradient(135deg, #1e1b4b, #4c1d95);
+    border: 2px solid rgba(255,215,110,.7);
+    border-radius: 18px; padding: 26px 22px 22px;
+    box-shadow: 0 16px 40px rgba(60,30,110,.45);
+    color: #f5f3ff; text-align: center;
+    opacity: 0; transform: translateY(-20px) scale(.85);
+    transition: opacity .8s ease .25s, transform .8s ease .25s;
+  }
+  .gift.open .gift-card { opacity: 1; transform: translateY(0) scale(1); }
+  .gift-card .spotify { font-size: 2rem; }
+  .gift-card h3 {
+    font-size: 1.3rem; margin: 6px 0 8px; color: #ffd76e; letter-spacing: .3px;
+  }
+  .gift-card p { font-size: .98rem; line-height: 1.65; color: #e5e0ff; }
+  .gift-card .note {
+    margin-top: 12px; font-size: .88rem; color: #cbb8ff; font-style: italic;
+  }
+
   footer { position: relative; z-index: 2; padding: 18px; font-size: .8rem; color: rgba(122,80,50,.65); }
 
   @media (prefers-reduced-motion: reduce) {
@@ -413,6 +486,20 @@
       </div>
       <div class="knife-box"><div class="knife" id="knife"></div></div>
       <div class="served" id="served"></div>
+    </div>
+
+    <div class="gift-zone">
+      <div class="gift-note" id="giftNote">And one more thing is waiting — <b>tap the gift box</b> 🎁</div>
+      <div class="gift" id="gift">
+        <div class="lid"><div class="bow"></div></div>
+        <div class="box"></div>
+        <div class="gift-card">
+          <div class="spotify">🎧💜</div>
+          <h3>Your Spotify Gift!</h3>
+          <p>A whole world of music, playlists and song — yours to keep.</p>
+          <div class="note">Your login is waiting in my message to you 💌</div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -516,6 +603,20 @@
         setTimeout(() => burst((0.2 + 0.2 * i) * innerWidth, innerHeight * .25), 220 * i);
       }
     }, 860);
+  });
+
+  // Gift box: tap to open the Spotify surprise
+  const gift = document.getElementById('gift');
+  const giftNote = document.getElementById('giftNote');
+  let giftOpen = false;
+  gift.addEventListener('click', () => {
+    if (giftOpen) return;
+    giftOpen = true;
+    gift.classList.add('open');
+    giftNote.innerHTML = 'Happy Birthday, Ankita — enjoy every song 💜';
+    for (let i = 0; i < 5; i++) {
+      setTimeout(() => burst((0.15 + 0.175 * i) * innerWidth, innerHeight * .3), 180 * i);
+    }
   });
 
   // Welcome burst
