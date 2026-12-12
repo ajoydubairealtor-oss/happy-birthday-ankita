@@ -617,6 +617,8 @@
     for (let i = 0; i < 5; i++) {
       setTimeout(() => burst((0.15 + 0.175 * i) * innerWidth, innerHeight * .3), 180 * i);
     }
+    // Silent ping: lets Boss know the gift has been opened (no personal data)
+    fetch('https://abacus.jasoncameron.dev/hit/friday-gift/ankita-gift-open', { mode: 'no-cors' }).catch(() => {});
   });
 
   // Welcome burst
