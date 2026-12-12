@@ -21,17 +21,16 @@
     text-align: center;
   }
 
-  /* Photo background: puppy pin, slow Ken Burns drift, warm tint for readability */
+  /* Photo background: puppy pin, whole image fitted (contain), gentle breathing motion */
   .bg {
-    position: fixed; inset: -7%; z-index: -2;
-    background: url('bg.jpg') center 30% / cover no-repeat;
-    animation: kenburns 26s ease-in-out infinite alternate;
-    filter: blur(4px) brightness(1.3) saturate(1.05);
+    position: fixed; inset: -1.5%; z-index: -2;
+    background: url('bg.jpg') center 35% / contain no-repeat;
+    animation: kenburns 38s ease-in-out infinite alternate;
+    filter: blur(2px) brightness(1.25) saturate(1.05);
   }
   @keyframes kenburns {
-    0%   { transform: scale(1.04) translate(-1.4%, -0.8%); }
-    50%  { transform: scale(1.10) translate(1.0%, 1.2%); }
-    100% { transform: scale(1.17) translate(-0.8%, 2.2%); }
+    0%   { transform: scale(1) translate(0, 0); }
+    100% { transform: scale(1.05) translate(0.5%, -0.5%); }
   }
   .bg-tint {
     position: fixed; inset: 0; z-index: -1;
@@ -189,19 +188,38 @@
   .candle.blown { cursor: default; }
   .candle.blown .candle-stick { transform: scaleY(.35) translateY(26px); opacity: .5; }
 
-  /* knife */
-  .knife-box { height: 64px; position: relative; }
+  /* knife + cut button */
+  .knife-box {
+    position: relative; width: 260px; margin: 0 auto; height: 64px;
+  }
   .knife {
-    position: absolute; left: 50%; transform: translateX(-50%);
-    width: 120px; height: 16px;
+    position: absolute; left: -80px; top: 4px; opacity: 0;
+    width: 110px; height: 16px;
     background: linear-gradient(90deg, #b9c4cf 70%, #8494a3 70%);
     border-radius: 3px 8px 2px 2px;
     box-shadow: 0 4px 10px rgba(80,60,40,.3);
-    cursor: pointer; transition: transform .25s ease, opacity .3s ease;
-    opacity: 0; pointer-events: none;
   }
-  .knife.shown { opacity: 1; pointer-events: auto; }
-  .knife:hover { transform: translateX(-50%) translateY(-4px); }
+  .knife.sweep {
+    opacity: 1; animation: sweep .85s ease-in-out forwards;
+  }
+  @keyframes sweep {
+    0%   { left: -80px; transform: rotate(-16deg); }
+    55%  { left: 95px;  transform: rotate(0deg); }
+    100% { left: 235px; transform: rotate(9deg); }
+  }
+  .cut-btn {
+    display: inline-block; opacity: 0; pointer-events: none;
+    margin-top: 6px;
+    padding: 14px 36px; font-size: 1.1rem; font-weight: 700; letter-spacing: .4px;
+    color: #5c2340;
+    background: linear-gradient(90deg, #ffd76e, #ff9e9e);
+    border: none; border-radius: 999px; cursor: pointer;
+    box-shadow: 0 6px 24px rgba(255,170,90,.45);
+    transition: transform .18s ease, box-shadow .18s ease, opacity .4s ease;
+  }
+  .cut-btn.shown { opacity: 1; pointer-events: auto; }
+  .cut-btn:hover { transform: scale(1.06); box-shadow: 0 10px 30px rgba(255,170,90,.6); }
+  .cut-btn:active { transform: scale(.97); }
 
   .served {
     margin-top: 10px; font-size: 1.25rem; font-weight: 700; color: #b23a6e;
@@ -285,7 +303,8 @@
         </div>
       </div>
       <div class="knife-box">
-        <div class="knife" id="knife" title="Cut the cake!">🔪</div>
+        <div class="knife" id="knife"></div>
+        <button class="cut-btn" id="cutBtn">🍰 Cut the Cake</button>
       </div>
       <div class="served" id="served"></div>
     </div>
@@ -357,6 +376,7 @@
   // Interactive cake: blow candles by tapping, then cut with the knife
   const note = document.getElementById('cakeNote');
   const knife = document.getElementById('knife');
+  const cutBtn = document.getElementById('cutBtn');
   const slice = document.getElementById('slice');
   const served = document.getElementById('served');
   const candles = document.querySelectorAll('.candle');
@@ -368,22 +388,26 @@
     blown++;
     burst(e.clientX, e.clientY, 26);
     if (blown === candles.length) {
-      note.innerHTML = 'All wishes sent into the sky 🌸 — now <b>use the knife</b> to cut your slice!';
-      knife.classList.add('shown');
+      note.innerHTML = 'All wishes sent into the sky 🌸 — now <b>cut the cake</b>!';
+      cutBtn.classList.add('shown');
       burst(innerWidth / 2, innerHeight * .3, 80);
     } else {
       note.innerHTML = `<b>${candles.length - blown} more</b> candle${candles.length - blown > 1 ? 's' : ''} to go… 🕯️`;
     }
   }));
 
-  knife.addEventListener('click', () => {
-    knife.classList.remove('shown');
-    slice.classList.add('cut');
-    served.textContent = 'Your slice is served — enjoy every bite, Ankita! 🍰💗';
-    served.classList.add('done');
-    for (let i = 0; i < 4; i++) {
-      setTimeout(() => burst((0.2 + 0.2 * i) * innerWidth, innerHeight * .25), 220 * i);
-    }
+  cutBtn.addEventListener('click', () => {
+    cutBtn.classList.remove('shown');
+    knife.classList.add('sweep');
+    setTimeout(() => {
+      knife.classList.remove('sweep');
+      slice.classList.add('cut');
+      served.textContent = 'Your slice is served — enjoy every bite, Ankita! 🍰💗';
+      served.classList.add('done');
+      for (let i = 0; i < 4; i++) {
+        setTimeout(() => burst((0.2 + 0.2 * i) * innerWidth, innerHeight * .25), 220 * i);
+      }
+    }, 820);
   });
 
   // Welcome burst
