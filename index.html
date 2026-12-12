@@ -636,7 +636,7 @@
       setTimeout(() => burst((0.15 + 0.175 * i) * innerWidth, innerHeight * .3), 180 * i);
     }
     // Silent ping: lets Boss know the gift has been opened (no personal data)
-    fetch('https://abacus.jasoncameron.dev/hit/friday-gift/ankita-gift-open', { mode: 'no-cors' }).catch(() => {});
+    fetch('https://abacus.jasoncameron.dev/hit/friday-gift/chakaree-gift-open', { mode: 'no-cors' }).catch(() => {});
   });
 
   // Hidden status panel for Boss: open the page with ?boss in the URL to see it
@@ -646,11 +646,11 @@
     bar.innerHTML = '<div class="gs-title">🎁 Gift Status</div><div class="gs-body">Checking counter…</div><button class="gs-ref">Refresh</button>';
     document.body.appendChild(bar);
     const body = bar.querySelector('.gs-body');
-    const BASELINE = 3; // setup test pings baked in during publish; opens above this are real
+    const BASELINE = 0; // fresh counter key; every open above zero is a real one
     async function gsCheck() {
       body.textContent = 'Checking counter…';
       try {
-        const res = await fetch('https://abacus.jasoncameron.dev/get/friday-gift/ankita-gift-open');
+        const res = await fetch('https://abacus.jasoncameron.dev/get/friday-gift/chakaree-gift-open');
         const data = await res.json();
         const n = parseInt(data.value, 10) || 0;
         const fresh = n - BASELINE;
